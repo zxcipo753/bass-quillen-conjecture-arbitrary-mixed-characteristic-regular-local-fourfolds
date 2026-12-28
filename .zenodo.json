@@ -1,0 +1,29 @@
+{
+  "title": "Bass–Quillen through dimension four in mixed characteristic (0, p) for p ≥ 5",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "publication_date": "2026-12-29",
+  "version": "1.0.0",
+  "language": "eng",
+  "creators": [
+    {
+      "name": "Peng, Qian",
+      "orcid": "0009-0009-2486-2485",
+      "affiliations": []
+    },
+    {
+      "name": "Wu, Peiwei",
+      "orcid": "0009-0008-3096-1669",
+      "affiliations": []
+    }
+  ],
+  "description": "<p>For every regular local ring R of mixed characteristic with dim R ≤ 4 and residue characteristic p ≥ 5, every finitely generated projective R[T₁, …, Tₙ]-module of any finite rank is free for every n ≥ 1, without any split normal crossings condition, any restriction on the ramification divisor or residue field, or any excellence or Henselian hypothesis. We prove symplectic completion of four-entry rows over R[T]. Separating affine zeros from points at infinity gives a constant entry. On the resulting three-dimensional divisor, the stable alternating symbol controls the row after that entry is appended. A completion over the prime field with prescribed stabilization then permits use of a rational completion at finite precision. At 2 and 3 we give necessary and sufficient tests for freeness in all ranks in one variable and determine the exact images of the twenty-fourth power on alternating symbols.</p>",
+  "keywords": [
+    "Bass-Quillen conjecture",
+    "projective modules",
+    "regular local rings",
+    "mixed characteristic",
+    "unimodular rows",
+    "symplectic completion"
+  ]
+}
