@@ -249,8 +249,16 @@ def relative_and_lattice():
     x, y, c = map(Poly, "xyc")
     h = [[1, 0], [y, 1]]
     g = mul([[1, c*x], [0, 1]], h)
-    rel = mul(g, adj2(h))
-    require(rel == [[1, c*x], [0, 1]] and det2(rel) == 1, "relative correction")
+    require(det2(h) == det2(g) == 1 and h[0] == [1, 0], "completion pair")
+    # Both orders reduce to the identity. Only left multiplication fixes the row.
+    wrong = mul(g, adj2(h))
+    require(wrong == [[1, c*x], [0, 1]] and wrong[0] != g[0], "reversed product")
+    require(mul([g[0]], adj2(wrong)) != [[1, 0]], "reversed alignment")
+    rel = mul(adj2(h), g)
+    require(rel[0] == g[0], "relative first row")
+    expected = add(eye(2), scale(c, [[x*y, x], [-x*y*y, -x*y]]))
+    require(rel == expected and det2(rel) == 1, "relative reduction and determinant")
+    require(mul([g[0]], adj2(rel)) == [[1, 0]], "relative alignment")
     a, b, s, z = map(Poly, "absz")
     r = [[a, b]]
     n = [[-b+s*x], [a+s*y]]
@@ -283,7 +291,7 @@ def relative_and_lattice():
             kernel = {(i, j) for i, j in product(range(mod), repeat=2) if (aa*i+bb*j) % mod == 0}
             require(image == kernel, "exact finite cyclic kernel")
             count += 1
-    print("ok  Relative correction, symbolic square step, product and %d finite row kernels" % count)
+    print("ok  Relative first row, reduction and alignment, square step, product and %d finite row kernels" % count)
 
 
 def integral_symbol():

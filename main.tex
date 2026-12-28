@@ -120,9 +120,14 @@ theorem for ind-smooth algebras over a discrete valuation ring apply
 \(p-f\) of Popescu's question \cite[Question~6]{PopQ} in the dimension
 and prime range of Theorem~\ref{main}.
 
-Murthy treated dimension two \cite{Murthy}. In dimension three,
-Rao \cite[Theorem~2]{Rao} proved freeness over \(R[T]\) when \(6\) is
-a unit. His proof uses alternating forms and elementary orbits of rows.
+Murthy treated dimension two \cite{Murthy}. When \(6\) is a unit,
+Rao \cite[Theorems~1 and~2]{Rao} proved freeness over \(R[T]\) in
+dimension three and linear completion in length five in dimension
+four. G.~Sharma and S.~Sharma \cite[Theorems~1.6 and~1.7]{SS}
+proved symplectic completion in length four over \(R[T]\), also
+relative to ideals of \(R\), for any three-dimensional Noetherian
+local \(R\) with \(6\) invertible.
+
 Li's parameter theorem \cite[Theorem~1.1]{Li} concerns
 \(C[1/u]\) for a four-dimensional mixed-characteristic regular local
 ring \(C\) and a regular parameter \(u\). As explained there, it implies
@@ -135,10 +140,8 @@ base this argument would require a five-dimensional parameter theorem.
 
 In \cite{PW} we considered split normal crossings in arbitrary
 dimension, including Henselian bases with \(p\) a unit times a product
-of distinct parameters. Here the dimension bound permits a different
-use of a finite fiber product, along a divisor chosen from the row
-itself. Both \cite{Li} and \cite{PW} are cited for comparison only.
-The proof uses no result from either preprint.
+of distinct parameters. Here we form a fiber product along a divisor
+chosen from the row itself. We use \cite{Li,PW} only for comparison.
 
 \subsection*{The last symplectic plane}
 Write \(A=R[T]\), \(e=(1,0,\ldots,0)\) and
@@ -168,16 +171,14 @@ We must separate both length-two fibers and pairs consisting of an
 affine point and a point at infinity. A conductor then converts a power
 of \(1/T\) times the last entry into a constant.
 
-The divisor \(R/c\) has dimension three. In this dimension the
-stable alternating symbol gives a stably elementary congruence of
-size four. To recover an elementary orbit of triples directly one
-would need a stronger conclusion. Sections~\ref{forms}--\ref{appendsec}
-show that the symbol determines the orbit in length four after \(c\)
-is appended. The
-extra linear coordinate needed to lift a congruence leads to a
-length-five problem over \(R\times_{R/c}R\). Two successive cuts solve
-that problem. The weak Mennicke relation then permits comparison of
-two arbitrary symbols by comparing each with a common negative.
+On the three-dimensional divisor \(R/c\), equal alternating symbols
+give a stably elementary congruence in size four. We need not recover
+the elementary orbit of the triple. Sections~\ref{forms}--\ref{appendsec}
+show that the symbol determines the orbit after appending \(c\).
+The extra coordinate needed to lift the congruence leads to a
+length-five problem over \(R\times_{R/c}R\), solved by two cuts.
+The weak Mennicke relation then lets us compare triples with equal
+symbols by pairing each with a common negative.
 
 Write \(P_l(a,t)=(a^l,t)\) for a row with head \(a\) and tail \(t\).
 We obtain a representative \(P_{24}(u)\). Sections~\ref{field}
@@ -300,26 +301,34 @@ This gives a symplectic matrix taking \(u(0)\) to \(u(1)\).
 \end{proof}
 
 \subsection{Relative completion}
-Let \(R\) be regular local of dimension at most four and
-\(0\ne c\in\m\). The double
+For any ring \(A\) and ideal \(\mathfrak a\), let
+\(u\in\Um_j(A)\) satisfy \(u\equiv e\bmod\mathfrak a\). If \(uz\dual=1\),
+then \(z'=e+(1-u_1)z\) satisfies \(u(z')\dual=1\) and \(z'\equiv e\bmod\mathfrak a\).
+Thus \((u,e)\) is unimodular over \(A\times_{A/\mathfrak a}A\), with dual
+\((z',e)\). A completion \((G,H)\) in \(\SL_j\), or in \(\Sp_j\)
+for even \(j\), gives \(eG=u\), \(eH=e\) and \(G\equiv H\bmod\mathfrak a\).
+Set \(C=H^{-1}G\) in the same group. Since \(eH=e\) implies \(eH^{-1}=e\),
+\[
+ eC=(eH^{-1})G=eG=u,\qquad C\equiv H^{-1}H=I\pmod{\mathfrak a}.
+\]
+Hence any matrix \(M\) with first row \(u\) satisfies \(eMC^{-1}=e\)
+and \(MC^{-1}\equiv M\bmod\mathfrak a\).
+
+Now let \(R\) be regular local of dimension at most four,
+\(0\ne c\in\m\), \(A=R[T]\) and \(\mathfrak a=(c)\).
+The double
 \[
  D_c=R\times_{R/c}R\simeq R[Z]/(Z(Z-c))
 \]
 is local, finite free over \(R\), and a complete intersection of the
 same dimension. Indeed evaluation at \(0,c\) identifies the two rings,
-using regularity of \(c\), and the closed fiber is local. The same
-description holds after adjoining \(T\). A row \(u\equiv e\bmod c\)
-over \(A\) gives a unimodular row \((u,e)\) over \(D_c[T]\). If
-\(uz\dual=1\), then \(e+(1-u_1)z\) is a dual congruent to \(e\).
-For a completion \((G,H)\) of the pair, \(GH^{-1}\) has first row
-\(u\) and reduces to \(I\) modulo \(c\). This works both in
-\(\SL\) and in \(\Sp\).
+using regularity of \(c\), and the closed fiber is local. Thus
+\(A\times_{A/\mathfrak a}A=D_c[T]\). Write \(B=(R/c)[T]\) and
+let \(\ESp(B)\) denote the stable elementary symplectic group.
 
-\begin{prop}\label{lift}
-Put \(B=(R/c)[T]\).
+\begin{prop}\label{lift}\leavevmode
 \begin{enumerate}
-\item Every stably elementary symplectic matrix in \(\Sp_4(B)\)
-lifts to \(\Sp_4(A)\).
+\item Every member of \(\Sp_4(B)\cap\ESp(B)\) lifts to \(\Sp_4(A)\).
 \item If every length-five unimodular row over \(D_c[T]\) completes
 in \(\SL_5\), every member of \(\SL_4(B)\cap E(B)\) lifts to
 \(\SL_4(A)\).
@@ -332,8 +341,8 @@ word in elementary symplectic matrices. Lift the word by lifting the
 coefficients of the root operations. To discard the first plane, the
 first row is \(e\) modulo \(c\). Its length is at least six. Over the
 double, Lemmas~\ref{sr} and~\ref{transport} give a symplectic completion
-of the paired row. Right multiplication by the inverse of the resulting
-relative completion aligns the first row, preserving the reduction.
+of the paired row. Right multiplication by \(C^{-1}\) as above
+aligns the first row, preserving the reduction.
 Its partner is \((a,1,w)\) with \(a,w\) zero modulo \(c\).
 Use \eqref{shears} to align it by another relative isometry.
 The remaining rows lie in the standard complement. Repeat down to size
@@ -448,7 +457,8 @@ by \(d\). Indeed on each affine chart the fraction field has
 transcendence degree zero over that of the image component. Since the
 boundary misses the generic points, \(\dim\partial\Gamma\le d-1\).
 Here and below we use the usual dimension formula and the fact that
-Cohen--Macaulay local rings are universally catenary \cite{Stacks}.
+Cohen--Macaulay local rings are universally catenary
+\cite[Tags 02II and 00NM]{Stacks}.
 
 In homogeneous coordinates \([W_1:\cdots:W_m:K]\), impose
 \[
@@ -563,8 +573,11 @@ The Vaserstein symbol \(V(v)\) is the class of
  -h&y&-x&0
  \end{pmatrix}.
 \end{equation}
-We recall the precise unstable information needed here. In particular
-it will apply to polynomial rings over singular local quotients.
+Rao and van der Kallen \cite[Lemma~2.1]{RVK} deduce surjectivity
+from elementary transitivity in lengths at least five, and bijectivity
+when in addition \(\SL_4(B)\cap E(B)=E_4(B)\).
+We recall the argument to isolate the size-four congruence that
+survives even without this last equality.
 
 \begin{prop}\label{triples}
 The symbol is independent of the dual and invariant under \(E_3(B)\).
@@ -767,9 +780,11 @@ signed interchange \((h,a,-j)\sim_E(a,h,j)\) and its analogues.
 
 \section{Polynomial pencils and the image of the power map}\label{pencils}
 
-We explain why a power can be extracted on a singular divisor without
-extracting roots of arbitrary polynomial units. The point is to arrange
-that the variable occurs only in a nilpotent matrix.
+Rao \cite[\S\S2.1--2.3]{Rao} linearizes an alternating form and
+takes roots of a unipotent matrix to obtain \(k\)-th power representatives
+for triples over a local surface with \(2k\) invertible. We work with
+stable classes over any local base. Keeping the linear class separate
+from the alternating symbol also lets us compute the image at \(2\).
 
 \begin{lemma}\label{pencil}
 Let \(S\) be local, with no dimension restriction. Every class in
@@ -856,8 +871,8 @@ of a form has matrix class in this kernel.
 \end{proof}
 
 \begin{prop}\label{images}
-Suppose \(\dim S\le3\), put \(W=\WE(S[T])\), and let \(p\) be the
-residue characteristic. The set of symbols \(V(P_{24}(v))\) for
+Let \(S\) be local of dimension at most three with residue characteristic
+\(p\), and put \(W=\WE(S[T])\). The set of symbols \(V(P_{24}(v))\) for
 \(v\in\Um_3(S[T])\) is precisely
 \begin{equation}\label{imagesEq}
  12HF(W)=
@@ -900,6 +915,11 @@ to the \((j-1)!\)-th power gives a completable row. This also holds
 for any positive multiple of \((j-1)!\), by first taking a power of
 that entry. An invertible completion can be made determinant one by
 rescaling another row.
+
+Rao \cite[Theorem~1 and \S2.4]{Rao} proves the next assertion for
+every four-dimensional Noetherian local ring with \(6\) invertible,
+since then \(4!\) is a unit. We include the two-cut proof to identify
+the surface test that remains useful at \(2\) and \(3\).
 
 \begin{prop}\label{five}
 If \(D\) is a four-dimensional local complete intersection with
@@ -960,6 +980,11 @@ a coefficient in all the other minimal primes and outside this one,
 then sum the choices. Both triples admit the same change. In the
 Cohen--Macaulay ring \(B\) avoidance of the minimal primes suffices.
 \end{proof}
+
+To compare two triples with the same symbol, we pair each with a
+representative of the common negative. It then suffices to lift
+congruences for zero symbols. Cancellation takes place in the group
+of four-entry orbits over \(A\).
 
 \begin{theorem}[Appending a constant]\label{append}
 Let \(R\) be regular local of dimension four with \(6\) invertible.
@@ -1060,6 +1085,18 @@ For \(k=\Q\) or \(k=\F_p\) with \(p\) odd there is a matrix
 \]
 \end{theorem}
 
+The factor \(2\cdot3!\) already occurs in the projection to Milnor
+\(K\)-theory in Asok--Fasel \cite[proof of Proposition~3.2]{AFthree}.
+Over perfect fields of characteristic different from two, Du
+\cite[Lemma~7.2 and Theorem~7.14]{Du} identifies the kernel of the
+symplectic boundary on \(\mathbf K_4^{MW}\) with
+\(6\Hyp\,\mathbf K_4^{MW}\), where \(\Hyp\) is the hyperbolic plane.
+We cite this computation
+for comparison only. For the lifting argument we need an exact first
+row and a frame normalized at \((e,e)\), with stable class prescribed
+by the same integral matrix over all the fields. We construct these
+data below.
+
 \subsection{The field results used in the proof}
 Write \([\, ,\,]_*\) for pointed morphisms in the unstable
 \(\A^1\)-homotopy category over the field in question. Put
@@ -1080,8 +1117,8 @@ here evaluates the \(j\)-fold contraction of \(\pi_i^{\A^1}\) at
 \(k\). Each contraction lowers the Milnor--Witt index by one.
 These are Morel's connectivity and contraction theorems
 \cite[Theorems 6.13 and 6.40]{Morel}, also described in
-\cite[\S2]{AFsphere}. The presentation lemma over finite fields is
-available in \cite{HK}.
+\cite[\S2]{AFsphere}. For the geometric presentation lemma over
+finite fields see Hogadi--Kulkarni \cite[Theorem~1.1]{HK}.
 \item Morel's degree identifies
 \([Q_7,U(4)]_*=[U(4),U(4)]_*\) with the Grothendieck--Witt ring
 \(\GW(k)\), with composition given by multiplication. If
@@ -1111,8 +1148,21 @@ Here and in the proof we identify the homogeneous spaces with
 punctured affine spaces up to the affine-space bundles just described.
 The quotients select a vector with a dual, or a symplectic pair.
 Their torsors split Zariski locally by extending that pair to a basis.
-See Asok--Fasel \cite[\S2]{AFthree}
-and Asok--Hoyois--Wendt \cite{AHW2,AHW3}.
+Transposition carries the first-column maps of Asok--Fasel
+\cite[Theorem~2.1 and Proposition~2.2]{AFthree} to our first-row
+maps, preserving the base points and the block inclusions.
+
+The results of Asok--Hoyois--Wendt give these sequences even over
+finite fields. For either inclusion \(H\subset G\), apply
+\cite[Theorem~2.2.5]{AHW2} to the fiber sequence
+\(G/H\to B_{\mathrm{Nis}}H\to B_{\mathrm{Nis}}G\) and to the path
+fibrations of both classifying spaces. These spaces satisfy Nisnevich
+descent, and their components on smooth affines are the corresponding
+\(H^1_{\mathrm{Nis}}\) sets. These are \(\A^1\)-invariant over any
+field by \cite[Theorem~2.4]{AHW3}, since both groups are split
+isotropic reductive groups. Thus the sequences survive
+\(\A^1\)-localization. Identifying the loop spaces with the groups
+gives \(H\to G\to G/H\).
 \item Unpointed maps from a smooth affine scheme to these groups
 and quadrics in the homotopy category are represented by morphisms,
 with equality given by chains of polynomial homotopies. Indeed
@@ -1145,8 +1195,11 @@ vanishes on the kernel of stabilization to \([Q_7,\SL_8]_*\).
 The functor \([Q_7,-]_*\) takes values in abelian groups since
 \(Q_7\) is a multiple simplicial suspension. For a group target,
 the suspension law and pointwise multiplication agree by interchange.
-Consequently first-row projection induces a homomorphism to the
-additive degree group.
+Postcomposition by any pointed map preserves the suspension law,
+so first-row projection induces a homomorphism to the additive degree
+group. The boundary from \([\Sigma_s Q_7,U(r)]_*\) is additive as
+well. Under suspension--loop adjunction it is postcomposition by
+\(\Omega_s U(r)\to\SL_{r-1}\) on maps out of \(Q_7\).
 
 Apply the pointed sequence of maps from \(Q_7\) to the linear tower
 \eqref{towers}. Connectivity and four contractions give
@@ -1165,9 +1218,14 @@ is the image of the first group in \eqref{KMW}. For \(k=\F_p\),
  \longrightarrow k^\times\longrightarrow 0
 \]
 uses the fundamental ideal \(I(k)\) in the Witt ring
-\cite{Morel,AFsphere}. The classification of forms over finite fields
-gives \(I^2(k)=0\). In particular the group is finite, so its
-image under an integer-valued homomorphism is zero.
+\cite{Morel,AFsphere}. Here \(I^2(k)=0\). For \(a\in k^\times\),
+\(\langle1,-a\rangle\) is the norm form of a split quadratic algebra
+or a quadratic field extension. In either case every \(b\in k^\times\)
+is a norm, so scaling the form by \(b\) gives an isometric form.
+Thus the two-fold Pfister forms
+\(\langle1,-a\rangle\otimes\langle1,-b\rangle\) generating \(I^2(k)\)
+are hyperbolic. Hence \(K_1^{MW}(k)\simeq k^\times\) is finite and
+its image under an integer-valued homomorphism is zero.
 
 For \(k=\Q\) extend scalars to \(\mathbb C\). The same calculation
 gives \(K_1^{MW}(\mathbb C)=\mathbb C^\times\), a divisible group.
@@ -1250,7 +1308,7 @@ The resulting \(D_k\) has all the stated properties.
 
 \section{Lifting the frame to the local base}\label{frames}
 
-Let \(R\) have mixed characteristic \((0,p)\), and \(A=R[T]\).
+Let \(R\) be regular local of mixed characteristic \((0,p)\), and put \(A=R[T]\).
 The next two lemmas separate the uses of characteristic zero and
 positive characteristic. Neither applies a field theorem to the
 ring \(R/p\).
@@ -1538,7 +1596,7 @@ In rank two at odd primes only (1) is used in that cancellation.
 For necessity in rank two, the quotient \(u^\perp/Au\) is then free
 of rank two. A basis may be normalized to have pairing one, giving
 (1). If all ranks are free, kernels of unimodular rows give (2).
-Every alternating form on a free module splits standard planes
+Every perfect alternating form on a finite free module splits standard planes
 successively, since the complements are projective and therefore
 free. For Pfaffian one the isometry has determinant one and is stably
 elementary by regular \(K_1\) invariance. This gives (3).
@@ -1643,14 +1701,25 @@ it using the two alignments just described. If both succeed,
 Lemma~\ref{prime} makes the powered row standard modulo \(3\) by a
 symplectic change. A new cut, unless elementary, brings the problem
 to \eqref{relativeimage} and the two alignments for that cut.
-The distinction between the initial and relative requirements is
-substantive. Functoriality gives
+
+At either small prime functoriality gives only
 \[
- 12HF(K_N)\ \subseteq\ \mathcal P(W)\cap K_N,
+ 12HF(K_N)\ \subseteq\ 12HF(W)\cap K_N.
 \]
-but does not supply a preimage in \(K_N\) for every member of the
-right side. Neither automatic membership nor success of the two
-alignments is established at the small primes.
+Such an inclusion can be strict. Even for multiplication by \(24\)
+on the additive group \(M=\Z_{(p)}\), one has
+\(24(pM)\subsetneq 24M\cap pM=24M\) at both primes.
+For the symbols here, write \(L=12HF\) and let \(\pi_N\) denote
+reduction. If \(Lx\in K_N\), then
+\[
+ Lx\in L(K_N)\quad\Longleftrightarrow\quad
+ \pi_N(x)\in\pi_N(\ker L).
+\]
+Indeed all preimages of \(Lx\) form the coset \(x+\ker L\).
+Vanishing of the powered symbol after reduction therefore leaves a
+lifting condition on its root. Proposition~\ref{relative} requires
+such a root and both alignments. Failure of this sufficient test on
+one cut does not imply that the appended row lacks a completion.
 
 The general mixed-characteristic problem in dimension four at
 \(p=2,3\) remains open. The general problem in dimension at least
@@ -1662,16 +1731,19 @@ base the strict inequality \(2m>d-1\) in Lemma~\ref{cut} fails with
 \subsection*{Scope of the computations}
 The accompanying program checks selected polynomial identities in the
 plane operations, transfers, power constructions and lattice frames.
+For a symbolic pair of two-by-two matrices it checks the prescribed
+first row, reduction and alignment in relative completion.
 It also tests interpolation and cyclic kernels in finite examples.
 The dimension estimates, orbit comparisons, homotopy calculations
 and freeness assertions are proved in the text. The program neither
 constructs the universal field matrices nor verifies those theorems.
 
 \subsection*{Author contributions and use of AI}
-Qian Peng and Peiwei Wu conceived the research program, shaped the mathematical framework and proof strategy, reviewed and revised the manuscript, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, verification scripting, and manuscript drafting.
+Qian Peng and Peiwei Wu conceived the research program, shaped the mathematical framework and proof strategy, and take responsibility for the content of the paper. An AI assistant (Antigravity) contributed to proof exploration, verification scripting, and manuscript drafting.
 
 \begin{thebibliography}{99}
 \small
+\setlength{\parskip}{0pt}
 \setlength{\itemsep}{4pt plus 1pt minus 1pt}
 
 \bibitem{AFsphere}
@@ -1702,6 +1774,11 @@ H. Bass, \bibdoi{10.1007/BFb0073718}{Some problems in
 \textquotedblleft classical\textquotedblright\ algebraic \(K\)-theory},
 in \emph{Algebraic \(K\)-Theory, II}, Lecture Notes in Math.
 \textbf{342}, Springer, Berlin, 1973, 1--73.
+
+\bibitem{Du}
+P. Du, \emph{Unstable homotopy sheaves of motivic spheres of simplicial
+dimension one}, preprint (2026),
+\href{https://arxiv.org/abs/2612.28733}{arXiv:2612.28733}.
 
 \bibitem{GL}
 N. Guo and F. Liu,
@@ -1741,7 +1818,7 @@ Duke Math. J. \textbf{168} (2019), no.~3, 429--469.
 
 \bibitem{Li}
 Y. Li, \emph{Quillen's local parameter conjecture in dimension four},
-\href{https://arxiv.org/abs/2610.13469v1}{arXiv:2610.13469v1} (2026).
+\href{https://arxiv.org/abs/2610.13469}{arXiv:2610.13469} (2026).
 
 \bibitem{Lindel}
 H. Lindel,
@@ -1794,10 +1871,22 @@ R. A. Rao,
 three but characteristic \(\ne2,3\) via a question of A. Suslin},
 Invent. Math. \textbf{93} (1988), no.~3, 609--618.
 
+\bibitem{RVK}
+R. A. Rao and W. van der Kallen,
+\href{https://www.numdam.org/item/AST_1994__226__411_0/}{\emph{Improved
+stability for \(\SK_1\) and \(\mathrm{WMS}_d\) of a non-singular affine
+algebra}}, Ast\'erisque \textbf{226} (1994), 411--420.
+
+\bibitem{SS}
+G. Sharma and S. Sharma,
+\bibdoi{10.1016/j.jalgebra.2025.10.050}{Symplectic completion over
+smooth affine algebras}, J. Algebra \textbf{690} (2026), 20--36.
+
 \bibitem{Stacks}
 The Stacks Project Authors, \emph{The Stacks Project},
 \href{https://stacks.math.columbia.edu/tag/02II}{dimension formula},
-\href{https://stacks.math.columbia.edu/tag/00N7}{Cohen--Macaulay rings}
+\href{https://stacks.math.columbia.edu/tag/00NM}{universal catenarity
+of Cohen--Macaulay rings}
 and \href{https://stacks.math.columbia.edu/tag/07GC}{Popescu's theorem}.
 
 \bibitem{Stavrova}
@@ -1815,7 +1904,7 @@ structure of the special linear group over polynomial rings},
 Math. USSR-Izv. \textbf{11} (1977), no.~2, 221--238.
 
 \bibitem{SV}
-A. A. Suslin and L. N. Vaserstein,
+L. N. Vaser\v{s}te\u{\i}n and A. A. Suslin,
 \bibdoi{10.1070/IM1976v010n05ABEH001822}{Serre's problem on projective
 modules over polynomial rings, and algebraic \(K\)-theory},
 Math. USSR-Izv. \textbf{10} (1976), no.~5, 937--1001.
