@@ -1706,11 +1706,12 @@ At either small prime functoriality gives only
 \[
  12HF(K_N)\ \subseteq\ 12HF(W)\cap K_N.
 \]
-Such an inclusion can be strict. Even for multiplication by \(24\)
-on the additive group \(M=\Z_{(p)}\), one has
+Functoriality alone cannot give equality. For instance, for
+multiplication by \(24\) on the additive group \(M=\Z_{(p)}\), one has
 \(24(pM)\subsetneq 24M\cap pM=24M\) at both primes.
-For the symbols here, write \(L=12HF\) and let \(\pi_N\) denote
-reduction. If \(Lx\in K_N\), then
+This example concerns abelian groups and does not establish strict
+inclusion for these Witt groups. For the symbols here, write
+\(L=12HF\) and let \(\pi_N\) denote reduction. If \(Lx\in K_N\), then
 \[
  Lx\in L(K_N)\quad\Longleftrightarrow\quad
  \pi_N(x)\in\pi_N(\ker L).
@@ -1721,12 +1722,13 @@ lifting condition on its root. Proposition~\ref{relative} requires
 such a root and both alignments. Failure of this sufficient test on
 one cut does not imply that the appended row lacks a completion.
 
-The general mixed-characteristic problem in dimension four at
-\(p=2,3\) remains open. The general problem in dimension at least
-five without a split normal crossings or other ramification hypothesis
-also remains open. Already for a four-entry row over a five-dimensional
-base the strict inequality \(2m>d-1\) in Lemma~\ref{cut} fails with
-\(m=2\). The two bad incidences may then survive specialization.
+The tests above leave the general four-dimensional cases at
+\(p=2,3\) open. For a four-entry row over a five-dimensional base,
+the strict inequality \(2m>d-1\) in Lemma~\ref{cut} fails with
+\(m=2\). The dimension count then no longer excludes both bad
+incidences. A subsequent preprint \cite[Theorem~I]{PWfive} treats
+dimension five for \(p\ge5\) by a different reduction. No result
+from that preprint is used here.
 
 \subsection*{Scope of the computations}
 The accompanying program checks selected polynomial identities in the
@@ -1738,8 +1740,23 @@ The dimension estimates, orbit comparisons, homotopy calculations
 and freeness assertions are proved in the text. The program neither
 constructs the universal field matrices nor verifies those theorems.
 
+\section*{Formalization}
+The first stage of the Lean~4 companion proves the stable range and
+transport lemmas (Lemmas~\ref{sr} and~\ref{transport}), both lifting
+statements of Proposition~\ref{lift} with the stated five-entry
+hypothesis in the linear case, the simultaneous change of triples
+in Lemma~\ref{pairing}, and the filtration argument in
+Proposition~\ref{square}. Theorems~\ref{main} and~\ref{sympmain}
+remain unproved in Lean. The formal argument for four entries assumes
+a pointed rational frame, a prime-field frame with an integral
+representative after stabilization, and extraction of a powered
+row with the required precision. The cancellation results start
+from a given stabilization or isometry. The companion does not
+derive these data for arbitrary projective modules or carry out
+the induction on the number of variables.
+
 \subsection*{Author contributions and use of AI}
-Qian Peng and Peiwei Wu conceived the research program, shaped the mathematical framework and proof strategy, and take responsibility for the content of the paper. An AI assistant (Antigravity) contributed to proof exploration, verification scripting, and manuscript drafting.
+Qian Peng and Peiwei Wu conceived the research program, shaped the mathematical framework and proof strategy, reviewed and revised the manuscript and the Lean 4 formalization scope, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, Lean 4 formalization, verification scripting, and manuscript drafting.
 
 \begin{thebibliography}{99}
 \small
@@ -1841,6 +1858,11 @@ J. London Math. Soc. \textbf{41} (1966), no.~1, 453--456.
 Q. Peng and P. Wu, \emph{Bass--Quillen for split normal crossings
 in mixed characteristic}, Zenodo preprint (2026),
 \href{https://doi.org/10.5281/zenodo.25725845}{doi:10.5281/zenodo.25725845}.
+
+\bibitem{PWfive}
+Q. Peng and P. Wu,
+\href{https://github.com/zxcipo753/bass-quillen-conjecture-dim5-mixed-characteristic-p-ge-5}{\emph{The Bass--Quillen conjecture in dimension five in mixed
+characteristic for primes at least five}}, preprint (2026).
 
 \bibitem{Popescu}
 D. Popescu,

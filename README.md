@@ -4,7 +4,7 @@ Qian Peng and Peiwei Wu · December 29, 2026
 
 [Read the preprint](main.pdf) · [LaTeX source](main.tex) · [Verification program](verify.py)
 
-The [original public preprint](https://doi.org/10.5281/zenodo.25729277) is archived on Zenodo. This revision corrects the order of the factors in relative completion in §2.2. Both main theorems are unchanged.
+The [original public preprint](https://doi.org/10.5281/zenodo.25729277) is archived on Zenodo. The [preceding revision](https://doi.org/10.5281/zenodo.25730606) corrected the order of the factors in §2.2 to $H^{-1}G$. This revision records the scope of the formalization. Both main theorems are unchanged.
 
 Correspondence may be addressed to [Qian Peng](mailto:qianpeng@student.unimelb.edu.au).
 
@@ -27,15 +27,20 @@ Theorem 1.2 gives a symplectic completion for every unimodular four-entry row ov
 
 At residue primes 3 and 2 the absolute images of the twenty-fourth power on symbols are respectively $3W$ and $4HF(W)$, where $W=W_E(S[T])$ for a local ring $S$ of dimension at most three. Here $F$ takes the matrix class and $H$ takes the congruence class of the standard form.
 
-For a three-dimensional divisor, let $K_N$ be the kernel of reduction modulo $p^N$ on $W$. The relative image $12HF(K_N)$ can be strictly smaller than $12HF(W)\cap K_N$. Proposition 11.2 requires a root in $K_N$ and two successful alignments. Failure of this sufficient test alone does not imply nonfreeness. The general cases in dimension four at 2 and 3, and in higher dimensions with unrestricted ramification, remain open.
+For a three-dimensional divisor, let $K_N$ be the kernel of reduction modulo $p^N$ on $W$. Functoriality gives $12HF(K_N)\subseteq 12HF(W)\cap K_N$. The example in §11 shows why equality needs an argument in general abelian groups. It leaves strictness for these Witt groups undecided. Proposition 11.2 requires a root in $K_N$ and two successful alignments. Failure of this sufficient test alone does not imply nonfreeness. The tests leave the general cases in dimension four at 2 and 3 open. A [subsequent preprint](https://github.com/zxcipo753/bass-quillen-conjecture-dim5-mixed-characteristic-p-ge-5) treats dimension five for $p\ge5$ independently.
 
 The [four-dimensional parameter preprint](https://arxiv.org/abs/2610.13469), the [split normal crossings preprint](https://doi.org/10.5281/zenodo.25725845) and [Du's calculation of the symplectic boundary](https://arxiv.org/abs/2612.28733) are cited for comparison only.
 
+## Formalization
+
+The Stage-1 Lean 4 companion is partial. Theorems 1.1 and 1.2 remain unproved in Lean. The checked results include Lemmas 2.1, 2.2 and 6.2 and Propositions 2.3 and 10.2. The linear lift in Proposition 2.3 retains the five-entry hypothesis. The four-entry completion argument assumes both universal frame inputs and powered-row extraction. The cancellation arguments require a supplied stabilization or isometry.
+
 ## Reproduction
 
-Run both commands in this directory. Tectonic builds the manuscript with its embedded bibliography. The verification program requires Python 3.8 or later and uses only the standard library.
+Run the following commands in this directory. [SHA256SUMS.txt](SHA256SUMS.txt) covers `CITATION.cff`, `README.md`, `main.pdf`, `main.tex` and `verify.py`. Check the distributed files before rebuilding the PDF. Tectonic builds the manuscript with its embedded bibliography. The verification program requires Python 3.8 or later and uses only the standard library.
 
 ```sh
+shasum -a 256 -c SHA256SUMS.txt
 tectonic main.tex
 python3 -I -B verify.py
 ```
@@ -57,6 +62,10 @@ The program checks specified identities and finite examples. It does not constru
 
 ## Citation
 
-The preferred article entry in [CITATION.cff](CITATION.cff) cites the original public preprint. The top-level dataset entry describes the manuscript and verification files in this package.
+The preferred article entry in [CITATION.cff](CITATION.cff) cites the original public preprint. The top-level software entry describes the verification software distributed with the manuscript.
 
 [Project repository](https://github.com/zxcipo753/bass-quillen-conjecture-arbitrary-mixed-characteristic-regular-local-fourfolds)
+
+## Author contributions and use of AI
+
+Qian Peng and Peiwei Wu conceived the research program, shaped the mathematical framework and proof strategy, reviewed and revised the manuscript and the Lean 4 formalization scope, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, Lean 4 formalization, verification scripting, and manuscript drafting.

@@ -1,8 +1,9 @@
 cff-version: 1.2.0
 message: "Please cite the accompanying preprint when using the results or the verification program."
-type: dataset
+type: software
+license: CC-BY-4.0
 title: "Bass–Quillen through dimension four in mixed characteristic (0, p) for p ≥ 5"
-version: "1.0.1"
+version: "1.0.2"
 date-released: "2026-12-29"
 repository-code: "https://github.com/zxcipo753/bass-quillen-conjecture-arbitrary-mixed-characteristic-regular-local-fourfolds"
 authors:
@@ -13,6 +14,11 @@ authors:
   - given-names: Peiwei
     family-names: Wu
     orcid: "https://orcid.org/0009-0008-3096-1669"
+contact:
+  - given-names: Qian
+    family-names: Peng
+    email: qianpeng@student.unimelb.edu.au
+    orcid: "https://orcid.org/0009-0009-2486-2485"
 keywords:
   - Bass-Quillen conjecture
   - projective modules
