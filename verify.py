@@ -185,7 +185,7 @@ def power_series(a, n):
 
 def powers():
     # Binomial recurrence over Q, truncated before X^13.
-    for k in (2, 3, 6, 8, 24):
+    for k in (2, 3, 6, 8, 12, 24):
         q = [Fraction(1)]
         for j in range(1, 13):
             q.append(q[-1]*(Fraction(1, k)-j+1)/j)
@@ -196,13 +196,25 @@ def powers():
                 d //= gcd(d, k)
             require(d == 1, "root denominators")
     z = Poly("z")
-    for k in (1, 2, 3, 6, 8, 24):
+    for k in (1, 2, 3, 6, 8, 12, 24):
         require(z**k + (1-z)*sum(z**i for i in range(k)) == 1, "powered dual")
     require(2*factorial(3) == 12 and 2*12 == factorial(4) == 24, "ranks")
-    # Check the linear term obstruction to a twenty-fourth root.
+    # The first coefficient already obstructs both root series.
     for p in (2, 3):
-        require(all((24*a-1) % p != 0 for a in range(p)), "linear coefficient")
-    print("ok  Five rational roots through degree 12, duals, degree arithmetic and bad primes")
+        for k in (12, 24):
+            require(all((k*a-1) % p != 0 for a in range(p)), "linear coefficient")
+    # A self-adjoint pencil of index three in split order. Clear the factor 8.
+    t = Poly("T")
+    c = [[0, 1, 0], [0, 0, 1], [0, 0, 0]]
+    n = block(c, zero(3, 3), zero(3, 3), tr(c))
+    j = block(zero(3, 3), eye(3), scale(-1, eye(3)), zero(3, 3))
+    n2 = mul(n, n)
+    require(n2 != zero(6, 6) and mul(n2, n) == zero(6, 6), "nilpotence index")
+    d = add(eye(6), scale(t, n))
+    q8 = add(scale(8, eye(6)), add(scale(4*t, n), scale(-t*t, n2)))
+    require(mul(q8, q8) == scale(64, d), "square root after clearing 8")
+    require(mul(mul(tr(q8), j), q8) == scale(64, mul(j, d)), "square-root isometry")
+    print("ok  Six rational roots, duals, degrees, bad primes and an index-three isometry")
 
 
 def cut_examples():
@@ -329,7 +341,24 @@ def integral_symbol():
     residual = mul([[b-a*z, h+a*y]], transvection)
     require(residual == add([[b-a*a*x*z, h+a*a*x*y]], scale(a*(pf-1), [[z, -y]])),
             "square correction")
-    print("ok  Integral symplectic pair addition, alternating transfer and square pivot")
+    # Here inv is the alternating inverse numerator. Keep the full Pfaffian.
+    inv = [[0, -x, -y, -z], [x, 0, -h, b], [y, h, 0, -a], [z, -b, a, 0]]
+    unit, null = eye(4), zero(4, 4)
+    require(mul(m, inv) == mul(inv, m) == scale(pf, unit), "inverse numerator")
+    basis = scale(-1, form)
+    negative = [[0, -x, b, h], [x, 0, z, -y], [-b, -z, 0, -a], [-h, y, a, 0]]
+    require(mul(mul(tr(basis), inv), basis) == negative, "opposite triple")
+    graph = block(unit, null, m, unit)
+    gram = mul(mul(tr(graph), block(m, null, null, inv)), graph)
+    require(gram == block(scale(1-pf, m), scale(-pf, unit), scale(pf, unit), inv),
+            "graph with Bezout error")
+    # At Pfaffian one a single shear removes the remaining alternating block.
+    upper = [[-inv[i][j] if i < j else 0 for j in range(4)] for i in range(4)]
+    shear = block(unit, upper, null, unit)
+    split = block(null, scale(-1, unit), unit, inv)
+    require(mul(mul(tr(shear), split), shear) == block(null, scale(-1, unit), unit, null),
+            "split the inverse pair")
+    print("ok  Integral addition, transfer, square pivot and opposite triple")
 
 
 def obstruction_examples():
@@ -337,6 +366,10 @@ def obstruction_examples():
     for n in range(1, 13):
         inv = sum((p*t)**j for j in range(n))
         require((1-p*t)*inv == 1-(p*t)**n, "geometric series remainder")
+    for prime in (2, 3, 5):
+        residual = (1-prime*t)*(1+prime*t)-1
+        require(all(x % (prime**2) == 0 for x in residual.d.values()),
+                "polynomial inverse for a nilpotent prime")
     c = [[0, 1], [0, 0]]
     n = block(c, zero(2, 2), zero(2, 2), tr(c))
     j = block(zero(2, 2), eye(2), scale(-1, eye(2)), zero(2, 2))
@@ -351,7 +384,7 @@ def obstruction_examples():
     w = y*(y-x)
     z = y*w
     require(z*z == x*w*z + w**3, "boundary relation")
-    print("ok  Twelve inverse remainders, already standard pencil, layer and boundary examples")
+    print("ok  Inverse remainders, nilpotent primes, standard pencil, layer and boundary examples")
 
 
 def companion_and_mates():
