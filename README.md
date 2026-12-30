@@ -1,6 +1,6 @@
 # Bass–Quillen through dimension four in mixed characteristic (0, p) for p ≥ 5
 
-Qian Peng and Peiwei Wu · December 28, 2026  
+Qian Peng and Peiwei Wu · December 29, 2026  
 Correspondence to [Qian Peng](mailto:qianpeng@student.unimelb.edu.au)
 
 [Manuscript source](main.tex) · [Exact checks](verify.py) · [Archived article](https://doi.org/10.5281/zenodo.25741032)
